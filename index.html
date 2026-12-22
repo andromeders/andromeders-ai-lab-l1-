@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANDROMEDERS AI LAB — Certification L1</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">ANDROMEDERS AI LAB</div>
+      <h1>Certification — Penseur IA (L1)</h1>
+      <div class="subtitle">Parcours interactif : Perception • Réseaux de Neurones • Audit GIGO • Prompt Engineering</div>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="status-row">
+        <span id="stepLabel">Étape 0 / 5 — Bienvenue</span>
+        <span class="score-pill">Score : <span id="scoreDisplay">0</span> / 16</span>
+      </div>
+    </header>
+
+    <!-- STEP 0: ONBOARDING -->
+    <section class="card active" id="step-0">
+      <span class="badge">Initialisation du Passeport AI LAB</span>
+      <h2>Bienvenue dans le Test de Validation</h2>
+      <p class="lead">
+        Complète les 4 missions interactives basées sur le Mois 1. Chaque réponse te donne un retour pédagogique immédiat. Atteins au moins <strong>12 / 16 (75%)</strong> pour débloquer ton <strong>Badge Penseur IA</strong> avec un identifiant unique enregistré dans la base officielle.
+      </p>
+      <div class="input-group">
+        <label for="studentName">Nom &amp; Prénom (tel qu'il apparaîtra sur le certificat)</label>
+        <input type="text" id="studentName" placeholder="Ex : Lina Benali" />
+      </div>
+      <div class="input-group">
+        <label for="studentClass">Classe / Groupe / École</label>
+        <input type="text" id="studentClass" placeholder="Ex : 1AC — Groupe Scolaire CSF" />
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="startQuiz()">Démarrer la Mission →</button>
+      </div>
+    </section>
+
+    <!-- STEP 1: SEMAINE 1 -->
+    <section class="card" id="step-1">
+      <span class="badge">Semaine 1 • 4 pts</span>
+      <h2>La Perception Machine &amp; Exécution Algorithmique</h2>
+      <p class="lead">Vérifie ta compréhension de la différence entre intelligence biologique et exécution numérique.</p>
+      <div id="questions-1"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="goStep(2)">Semaine 2 : Réseaux de Neurones →</button>
+      </div>
+    </section>
+
+    <!-- STEP 2: SEMAINE 2 -->
+    <section class="card" id="step-2">
+      <span class="badge">Semaine 2 • 4 pts</span>
+      <h2>L'Intérieur de la Machine : Réseau de Neurones</h2>
+      <p class="lead">Manipule d'abord les poids du réseau pour corriger l'ambiguïté du <strong>Renard</strong>, puis réponds aux questions.</p>
+
+      <div class="sim-box">
+        <div style="font-weight:700; color:var(--gold-light); margin-bottom:6px;">
+          Simulateur : Ajuster les Poids (Profil Chat vs Chien/Renard)
+        </div>
+        <div class="slider-row">
+          <span style="width:140px;">Poids « Long museau »</span>
+          <input type="range" id="wMuseau" min="0" max="5" value="1" oninput="updateSim()" />
+          <strong id="wMuseauVal">+1</strong>
+        </div>
+        <div class="slider-row">
+          <span style="width:140px;">Poids « Moustaches »</span>
+          <input type="range" id="wMoustaches" min="0" max="5" value="2" oninput="updateSim()" />
+          <strong id="wMoustachesVal">+2</strong>
+        </div>
+        <div class="sim-output" id="simOutput">
+          Signal Chat : 2 | Signal Renard/Chien : 1 → Décision : AMBIGU (Erreur !)
+        </div>
+      </div>
+
+      <div id="questions-2"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="goStep(3)">Semaine 3 : Audit GIGO →</button>
+      </div>
+    </section>
+
+    <!-- STEP 3: SEMAINE 3 -->
+    <section class="card" id="step-3">
+      <span class="badge">Semaine 3 • 4 pts</span>
+      <h2>Audit Algorithmique : Garbage In, Garbage Out</h2>
+      <p class="lead">Identifie les biais de données dans les études de cas TechCorp et Médecin du Sport IA.</p>
+      <div id="questions-3"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="goStep(4)">Semaine 4 : Prompt Engineering →</button>
+      </div>
+    </section>
+
+    <!-- STEP 4: SEMAINE 4 -->
+    <section class="card" id="step-4">
+      <span class="badge">Semaine 4 • 4 pts</span>
+      <h2>Ingénierie de Prompts &amp; Architecture Système</h2>
+      <p class="lead">Maîtrise le cadre R-T-C-C et les garde-fous système pour dompter les LLM.</p>
+      <div id="questions-4"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="finishQuiz()">Valider &amp; Générer mon Certificat →</button>
+      </div>
+    </section>
+
+    <!-- STEP 5: RESULT & CERTIFICATE -->
+    <section class="card" id="step-5">
+      <span class="badge" id="resultBadge">Résultat Final</span>
+      <h2 id="resultTitle">Félicitations !</h2>
+      <p class="lead" id="resultDesc"></p>
+
+      <div id="certArea" style="display:none;">
+        <canvas id="certCanvas" width="1200" height="800"></canvas>
+        <div class="sync-status" id="syncStatus">Enregistrement de l'ID unique dans la base ANDROMEDERS...</div>
+        <div class="btn-row" style="justify-content:center;">
+          <button class="btn btn-primary" onclick="downloadCert()">Télécharger mon Certificat (PNG)</button>
+          <button class="btn btn-secondary" onclick="location.reload()">Recommencer le Test</button>
+        </div>
+      </div>
+
+      <div id="retryArea" style="display:none;" class="btn-row">
+        <button class="btn btn-primary" onclick="location.reload()">Réessayer pour obtenir 75%</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
